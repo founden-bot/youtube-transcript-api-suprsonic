@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "youtube-transcript-api-suprsonic"
+version = "0.1.0"
+description = "Drop-in youtube-transcript-api replacement that works on AWS, GCP, Vercel, Docker and GitHub Actions without proxies or cookies, powered by Suprsonic ($2/1,000, 0 when a video has no captions)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Suprsonic", email = "support@suprsonic.ai" }]
+keywords = [
+    "youtube-transcript-api",
+    "youtube-transcript",
+    "youtube-captions",
+    "youtube-subtitles",
+    "tiktok-transcript",
+    "tiktok-captions",
+    "ipblocked",
+    "requestblocked",
+    "transcript",
+    "subtitles",
+    "suprsonic",
+]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Topic :: Multimedia :: Video",
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://suprsonic.ai/youtube-transcript?utm_source=youtube-transcript-api&utm_medium=pypi"
+Pricing = "https://suprsonic.ai/plans?utm_source=youtube-transcript-api&utm_medium=pypi"
+Source = "https://github.com/founden-bot/youtube-transcript-api-suprsonic"
+Issues = "https://github.com/founden-bot/youtube-transcript-api-suprsonic/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["youtube_transcript_api_suprsonic"]
+
+[tool.hatch.build.targets.sdist]
+include = ["youtube_transcript_api_suprsonic/", "tests/test_transcript_api.py", "README.md", "LICENSE"]
