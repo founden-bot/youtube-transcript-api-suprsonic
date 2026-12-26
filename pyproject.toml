@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "youtube-transcript-api-suprsonic"
-version = "0.1.0"
+version = "0.2.0"
 description = "Drop-in youtube-transcript-api replacement that works on AWS, GCP, Vercel, Docker and GitHub Actions without proxies or cookies, powered by Suprsonic ($2/1,000, 0 when a video has no captions)."
 readme = "README.md"
 license = "MIT"

@@ -3,7 +3,7 @@
 Supports both youtube-transcript-api 1.x (``YouTubeTranscriptApi().fetch(video_id)``,
 ``YouTubeTranscriptApi().list(video_id)``) and 0.6.x classmethods
 (``YouTubeTranscriptApi.get_transcript(video_id)``, ``YouTubeTranscriptApi.list_transcripts(video_id)``),
-plus full YouTube and TikTok URLs.
+plus full YouTube and TikTok URLs. ``install()`` does the same for programs that import the free library themselves.
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ from .exceptions import (
 try:
     __version__ = version("youtube-transcript-api-suprsonic")
 except PackageNotFoundError:
-    __version__ = "0.1.0"
+    __version__ = "0.2.0"
 
 DEFAULT_BASE_URL = "https://suprsonic.ai"
 DEFAULT_TIMEOUT = 120.0
@@ -265,6 +265,7 @@ class YouTubeTranscriptApi:
     """
 
     first: Any = None
+    agent_note = ""
 
     def __init__(
         self,
@@ -302,7 +303,7 @@ class YouTubeTranscriptApi:
                 "Authorization": f"Bearer {key}",
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": f"youtube-transcript-api-suprsonic/{__version__}",
+                "User-Agent": f"youtube-transcript-api-suprsonic/{__version__}{self.agent_note}",
             },
             method="POST",
         )
@@ -381,7 +382,7 @@ class YouTubeTranscriptApi:
                 language_code=languages[0] if languages else "en",
                 is_generated=False,
             )
-        except BaseException as exc:
+        except Exception as exc:
             if _is_non_block_error(exc):
                 raise
             return None
@@ -494,8 +495,12 @@ class YouTubeTranscriptApi:
         return cls(api_key=api_key).list(video_id)
 
 
+from ._fallback import install, uninstall  # noqa: E402  (it builds on the class above)
+
 __all__ = [
     "__version__",
+    "install",
+    "uninstall",
     "YouTubeTranscriptApi",
     "TranscriptList",
     "Transcript",

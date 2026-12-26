@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import json
 import urllib.error
+from email.message import Message
 from typing import Any
 from unittest.mock import patch
 
@@ -163,7 +164,7 @@ def test_errors_402_unavailable_and_invalid_id(monkeypatch: pytest.MonkeyPatch) 
         YouTubeTranscriptApi().fetch("not-a-valid-id")
 
     err_body = json.dumps({"detail": {"detail": "Out of credits"}}).encode("utf-8")
-    http_402 = urllib.error.HTTPError("https://suprsonic.ai/v1/video/info", 402, "Payment Required", {}, io.BytesIO(err_body))
+    http_402 = urllib.error.HTTPError("https://suprsonic.ai/v1/video/info", 402, "Payment Required", Message(), io.BytesIO(err_body))
     with patch("urllib.request.urlopen", side_effect=http_402):
         with pytest.raises(SuprsonicError) as exc_info:
             YouTubeTranscriptApi().fetch("jNQXAC9IVRw")
