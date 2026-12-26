@@ -43,7 +43,7 @@ from .exceptions import (
 try:
     __version__ = version("youtube-transcript-api-suprsonic")
 except PackageNotFoundError:
-    __version__ = "0.2.0"
+    __version__ = "0.2.1"
 
 DEFAULT_BASE_URL = "https://suprsonic.ai"
 DEFAULT_TIMEOUT = 120.0
@@ -317,7 +317,9 @@ class YouTubeTranscriptApi:
             retry_after: int | None = None
             try:
                 parsed = json.loads(raw)
-                detail = parsed.get("detail") if isinstance(parsed, dict) else None
+                # The API answers a refusal as {"error": {...}}. Until 0.2.1 only "detail" was read, so the message was the
+                # first 400 characters of raw JSON and lost the link that buys credits.
+                detail = (parsed.get("error") or parsed.get("detail")) if isinstance(parsed, dict) else None
                 if isinstance(detail, dict):
                     parts = [detail.get("detail") or detail.get("title") or "", detail.get("alternative_action") or ""]
                     detail_msg = " ".join(p for p in parts if p).strip() or detail_msg
