@@ -1,0 +1,11 @@
+name: Open WebUI image check
+on: { push: { branches: [open-webui-image] } }
+permissions: { contents: read }
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc && bash open-webui/check.sh
+        env: { SUPRSONIC_API_KEY: "${{ secrets.SUPRSONIC_API_KEY }}" }
