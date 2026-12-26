@@ -9,7 +9,7 @@ youtube_transcript_api._errors.IpBlocked: YouTube is blocking requests from your
 youtube_transcript_api._errors.RequestBlocked: YouTube is blocking requests from your IP
 ```
 
-Swap one import line and keep the rest of your code:
+Swap one import line and keep the rest of your code (or keep every import and add [one line](#free-first-suprsonic-only-when-blocked), which also reaches LangChain, CrewAI, Agno and Open WebUI):
 
 ```diff
 - from youtube_transcript_api import YouTubeTranscriptApi
@@ -47,16 +47,55 @@ On 23 December 2026 we tested six free YouTube transcript libraries across eight
 
 ## Free first, Suprsonic only when blocked
 
-Hand over the free `YouTubeTranscriptApi` class once and it runs first. When YouTube blocks the server's IP, the same call falls back to Suprsonic automatically:
+```python
+import youtube_transcript_api_suprsonic
+
+youtube_transcript_api_suprsonic.install()
+```
+
+One call, once, anywhere before the first transcript is read. From then on the free `youtube-transcript-api` itself (1.0 or newer) tries first in the whole process, and only what YouTube refuses is read through Suprsonic. Your imports stay as they are, and so do its classes and exceptions. A video without captions, a private one or an age-restricted one is YouTube's real answer and is left alone.
+
+### Inside CrewAI, Agno, LangChain, Open WebUI and other programs
+
+They import `youtube-transcript-api` themselves, so there is no import of yours to swap. `install()` reaches them too:
 
 ```python
-import youtube_transcript_api
-from youtube_transcript_api_suprsonic import YouTubeTranscriptApi
+import youtube_transcript_api_suprsonic
+from agno.tools.youtube import YouTubeTools
 
-YouTubeTranscriptApi.first = youtube_transcript_api.YouTubeTranscriptApi
-
-transcript = YouTubeTranscriptApi().fetch("jNQXAC9IVRw")
+youtube_transcript_api_suprsonic.install()
+print(YouTubeTools().get_youtube_video_captions("https://www.youtube.com/watch?v=aircAruvnKk"))
 ```
+
+Measured on 26 December 2026 on one of GitHub's cloud machines, which YouTube blocks. Each program read the same three videos as installed from PyPI, then once more after `install()`:
+
+| Program | As it is | After `install()` |
+|---|---|---|
+| LangChain `YoutubeLoader` (langchain-community 0.4.2) | 0 of 3, `IpBlocked` | 3 of 3 |
+| Agno `YouTubeTools` (agno 3.3.6) | 0 of 3 | 3 of 3 |
+| CrewAI `YoutubeVideoLoader` (crewai-tools 1.15.54) | 0 of 3 | 3 of 3 |
+| Open WebUI `YoutubeLoader` (open-webui 0.14.3) | 0 of 3, "YouTube blocked the transcript request" | 3 of 3 |
+| youtube-transcript-api 1.2.6 on its own | 0 of 3, `RequestBlocked` | 3 of 3 |
+
+One transcript took 7 to 34 seconds, the free try included. The test is [tests/frameworks.py](https://github.com/founden-bot/youtube-transcript-api-suprsonic/blob/main/tests/frameworks.py), and its workflow runs in a fork with a key of your own.
+
+### Programs whose code is not yours
+
+Start them through this package and `install()` is done for them. A command, a module or a file:
+
+```bash
+python -m youtube_transcript_api_suprsonic open-webui serve
+python -m youtube_transcript_api_suprsonic -m your_package.server --port 8000
+python -m youtube_transcript_api_suprsonic their_script.py
+```
+
+It reaches the process it starts. A server that starts separate worker processes needs `install()` in the module those workers import.
+
+### What it costs then
+
+Nothing for a transcript YouTube gives. A refused one is 1 credit, and 1 more when the program wants another language than the first one read. The log `youtube_transcript_api_suprsonic` names every video it read (`INFO`), and says why when it could not (`WARNING`): your program then gets YouTube's own error, as without this package.
+
+Prefer it only in your own code? Swap the import as above and set `YouTubeTranscriptApi.first = youtube_transcript_api.YouTubeTranscriptApi`.
 
 ## TikTok URLs and whole channels
 
