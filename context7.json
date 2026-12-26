@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "youtube-transcript-api-suprsonic",
+  "description": "Drop-in replacement for youtube-transcript-api powered by Suprsonic: reliable YouTube, TikTok, Instagram, X & Facebook transcripts and SRT/VTT subtitles on cloud servers (no IP blocks, 0 credits on failed calls).",
+  "folders": [
+    "."
+  ],
+  "excludeFolders": [
+    ".git",
+    "__pycache__",
+    "node_modules"
+  ]
+}
