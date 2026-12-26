@@ -163,13 +163,20 @@ def test_errors_402_unavailable_and_invalid_id(monkeypatch: pytest.MonkeyPatch) 
     with pytest.raises(InvalidVideoId):
         YouTubeTranscriptApi().fetch("not-a-valid-id")
 
-    err_body = json.dumps({"detail": {"detail": "Out of credits"}}).encode("utf-8")
+    # The answer as the API gives it: the refusal is under "error", and its links stand past the first 400 characters.
+    pay = "https://suprsonic.ai/api/subscription/pack-pay/signed"
+    refusal = {
+        "type": "https://api.o-mega.ai/errors/insufficient-credits", "title": "Insufficient Suprsonic API credits", "status": 402,
+        "detail": "This call needs 1 credit, and your Suprsonic account has no credits left.",
+        "alternative_action": f"Keep going now: $9 buys 500 credits once, with no subscription, at {pay}", "payment_url": pay,
+    }
+    err_body = json.dumps({"success": False, "data": None, "error": refusal}).encode("utf-8")
     http_402 = urllib.error.HTTPError("https://suprsonic.ai/v1/video/info", 402, "Payment Required", Message(), io.BytesIO(err_body))
     with patch("urllib.request.urlopen", side_effect=http_402):
         with pytest.raises(SuprsonicError) as exc_info:
             YouTubeTranscriptApi().fetch("jNQXAC9IVRw")
         assert exc_info.value.status == 402
-        assert "suprsonic.ai" in str(exc_info.value)
+        assert str(exc_info.value) == f"Suprsonic HTTP 402: {refusal['detail']} {refusal['alternative_action']}"
 
     with patch(
         "urllib.request.urlopen",
