@@ -37,7 +37,7 @@ pip install youtube-transcript-api-suprsonic
 export SUPRSONIC_API_KEY=omk_...
 ```
 
-A new key comes with 25 free credits (no card required): [get a key](https://suprsonic.ai/get-api-key?utm_source=youtube-transcript-api&utm_medium=readme). After that, 500 credits are $9 once (never expire), or a $25 prepaid balance bills $2 per 1,000 videos with captions.
+A new key comes with 25 free credits (no card required): [get a key](https://suprsonic.ai/get-api-key?utm_source=youtube-transcript-api&utm_medium=readme). After that, 500 credits are $9 once (never expire), 2,500 credits are $29, the [Pro Annual Pass](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=youtube-transcript-api&utm_medium=readme) is $290 once for 24,000 non-expiring credits (+17% bonus), or a $25 prepaid balance bills $2 per 1,000 videos with captions. Test live with zero signup in the [Suprsonic API Playground](https://suprsonic.ai/playground?utm_source=youtube-transcript-api&utm_medium=readme) or read [Developer Briefs](https://suprsonic.ai/briefs?utm_source=youtube-transcript-api&utm_medium=readme).
 
 ## Why cloud servers fail (measured)
 
@@ -74,13 +74,3 @@ For a whole YouTube channel, playlist, or TikTok account as one file, use [suprs
 ## License
 
 MIT. Made by [Suprsonic](https://suprsonic.ai/?utm_source=youtube-transcript-api&utm_medium=readme). Not affiliated with YouTube, TikTok, or the maintainers of `youtube-transcript-api`.
-
-## Live Browser Tools, 17 Agent Skills & Workflow Templates (Suprsonic)
-
-Test every capability interactively in the browser or drop straight into Claude Code, Cursor, n8n, Make.com, or keyless x402 / Stripe MPP:
-
-- **All 28 Unified APIs & Free API Key (25 credits, no card):** [suprsonic.ai/apis](https://suprsonic.ai/apis) · [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key)
-- **Live Browser Tools (CSV/JSON export, $0 on failures):** [Deep Research](https://suprsonic.ai/deep-research) · [Structured JSON Extractor](https://suprsonic.ai/json-extractor) · [File Converter (17 formats)](https://suprsonic.ai/file-converter) · [People Enrichment](https://suprsonic.ai/people-enrichment) · [Company Enrichment](https://suprsonic.ai/company-enrichment) · [Google Maps Scraper](https://suprsonic.ai/google-maps-scraper) · [Invoice OCR](https://suprsonic.ai/invoice-parser) · [Background Remover](https://suprsonic.ai/background-remover) · [Text to Speech](https://suprsonic.ai/text-to-speech) · [AI Image Generator](https://suprsonic.ai/ai-image-generator) · [Sound Effects](https://suprsonic.ai/sound-effects-generator) · [Domain Checker](https://suprsonic.ai/domain-checker)
-- **17 Ready-to-Use Agent Skills (Claude Code / Cursor / Codex):** [github.com/founden-bot/suprsonic-skills](https://github.com/founden-bot/suprsonic-skills)
-- **12 Importable n8n Workflow Templates & Verified Node (`n8n-nodes-suprsonic`):** [github.com/founden-bot/n8n-suprsonic-workflows](https://github.com/founden-bot/n8n-suprsonic-workflows) · [suprsonic.ai/integrations/n8n](https://suprsonic.ai/integrations/n8n)
-- **20+ Interactive Hugging Face Spaces:** [huggingface.co/suprsonic](https://huggingface.co/suprsonic)
