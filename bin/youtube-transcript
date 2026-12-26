@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""CLI wrapper around youtube-transcript-api-suprsonic for Docker & shell pipelines."""
+import argparse
+import json
+import sys
+from youtube_transcript_api_suprsonic import YouTubeTranscriptApi
+
+
+def _fmt_srt_time(seconds: float) -> str:
+    ms = int(round(seconds * 1000))
+    h, rem = divmod(ms, 3600000)
+    m, rem = divmod(rem, 60000)
+    s, ms = divmod(rem, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        prog="youtube-transcript",
+        description="Fetch YouTube & TikTok transcripts on cloud servers (AWS/GCP/Docker) without IP bans via Suprsonic.",
+    )
+    parser.add_argument("video", help="YouTube video ID, YouTube URL, or TikTok URL")
+    parser.add_argument("--lang", "-l", default="en", help="Comma-separated language priority (default: en)")
+    parser.add_argument("--format", "-f", choices=["text", "json", "srt"], default="text", help="Output format")
+    args = parser.parse_args()
+
+    langs = [x.strip() for x in args.lang.split(",") if x.strip()]
+    api = YouTubeTranscriptApi()
+    fetched = api.fetch(args.video, languages=langs)
+    rows = fetched.to_raw_data()
+
+    if args.format == "json":
+        print(json.dumps(rows, ensure_ascii=False, indent=2))
+    elif args.format == "srt":
+        for i, row in enumerate(rows, 1):
+            start = float(row.get("start", 0.0))
+            dur = float(row.get("duration", 2.0))
+            print(f"{i}\n{_fmt_srt_time(start)} --> {_fmt_srt_time(start + dur)}\n{row.get('text', '')}\n")
+    else:
+        print("\n".join(str(row.get("text", "")) for row in rows))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

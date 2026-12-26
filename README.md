@@ -74,3 +74,18 @@ For a whole YouTube channel, playlist, or TikTok account as one file, use [suprs
 ## License
 
 MIT. Made by [Suprsonic](https://suprsonic.ai/?utm_source=youtube-transcript-api&utm_medium=readme). Not affiliated with YouTube, TikTok, or the maintainers of `youtube-transcript-api`.
+
+## Run in Docker (`linux/amd64` & `linux/arm64`)
+
+Fetch YouTube or TikTok captions (plain text, timestamped JSON, or SRT) from any cloud server, CI runner, or RAG pipeline without residential proxies:
+
+```bash
+docker run --rm -e SUPRSONIC_API_KEY="omk_your_key" \
+  suprsonicai/youtube-transcript dQw4w9WgXcQ --format json
+```
+
+- **Docker Hub:** `suprsonicai/youtube-transcript:latest`
+- **GHCR:** `ghcr.io/founden-bot/youtube-transcript-api-suprsonic:latest`
+- **Web transcript tool:** [suprsonic.ai/youtube-transcript](https://suprsonic.ai/youtube-transcript?utm_source=dockerhub&utm_medium=youtube_transcript)
+- **Free API key (25 credits, no card):** [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=dockerhub&utm_medium=youtube_transcript)
+- **Pro Annual Pass ($290 for 24,000 non-expiring credits):** [suprsonic.ai/get-api-key?buy_pack=annual_pro_290](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=dockerhub&utm_medium=youtube_transcript)

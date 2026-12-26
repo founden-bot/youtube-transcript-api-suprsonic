@@ -1,0 +1,56 @@
+name: Docker image
+
+on:
+  push:
+    branches: [main]
+    paths: [Dockerfile, "bin/**", "youtube_transcript_api_suprsonic/**", pyproject.toml, .github/workflows/docker.yml]
+  schedule:
+    - cron: "40 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  GHCR_IMAGE: ghcr.io/founden-bot/youtube-transcript-api-suprsonic
+  HUB_IMAGE: docker.io/suprsonicai/youtube-transcript
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q build && python -m build --wheel
+      - name: Read package version
+        run: |
+          VERSION=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/login-action@v3
+        with:
+          username: suprsonicai
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Build and smoke-test CLI
+        run: |
+          docker build --progress=plain -t tried .
+          docker run --rm tried --help > help.txt
+          cat help.txt
+          grep -qi "youtube-transcript" help.txt
+      - name: Build and push multi-arch images (amd64 + arm64)
+        run: |
+          docker buildx build --platform linux/amd64,linux/arm64 --push \
+            --label org.opencontainers.image.source=https://github.com/founden-bot/youtube-transcript-api-suprsonic \
+            --label "org.opencontainers.image.description=Cloud-safe YouTube & TikTok transcript extractor (text/JSON/SRT) without IP bans" \
+            --label org.opencontainers.image.licenses=MIT \
+            -t $GHCR_IMAGE:latest -t $GHCR_IMAGE:$VERSION \
+            -t $HUB_IMAGE:latest -t $HUB_IMAGE:$VERSION .
