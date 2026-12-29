@@ -140,9 +140,10 @@ def test_the_refusal_comes_back_when_suprsonic_cannot_help(wire: Wire, refused: 
 
 
 def test_without_a_key_the_refusal_comes_back_and_the_log_says_where_to_get_one(
-    wire: Wire, refused: Exception, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+    wire: Wire, refused: Exception, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture, tmp_path: Path
 ) -> None:
     monkeypatch.delenv("SUPRSONIC_API_KEY")
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))  # a machine nobody signed in on
     with pytest.raises(_errors.IpBlocked):
         free.YouTubeTranscriptApi().fetch(VIDEO)
     assert wire.asked == []

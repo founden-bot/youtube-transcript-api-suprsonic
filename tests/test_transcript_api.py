@@ -6,6 +6,7 @@ import io
 import json
 import urllib.error
 from email.message import Message
+from pathlib import Path
 from typing import Any
 from unittest.mock import patch
 
@@ -56,6 +57,27 @@ def _ok_captions(language: str = "en", automatic: bool = False) -> dict[str, Any
         },
         "credits_used": 1,
     }
+
+
+def test_the_key_a_sign_in_left_on_this_machine_is_used(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    monkeypatch.delenv("SUPRSONIC_API_KEY", raising=False)
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    with pytest.raises(SuprsonicError, match="uvx suprsonic login"):
+        YouTubeTranscriptApi().fetch("jNQXAC9IVRw")
+    (tmp_path / "suprsonic").mkdir()
+    (tmp_path / "suprsonic" / "key").write_text("omk_saved\n", encoding="utf-8")
+    sent: list[str] = []
+
+    def fake_urlopen(req: Any, timeout: float = 0) -> _FakeResponse:
+        del timeout
+        sent.append(req.get_header("Authorization"))
+        return _FakeResponse(_ok_captions())
+
+    with patch("urllib.request.urlopen", side_effect=fake_urlopen):
+        YouTubeTranscriptApi().fetch("jNQXAC9IVRw")
+        monkeypatch.setenv("SUPRSONIC_API_KEY", "omk_set_by_hand")
+        YouTubeTranscriptApi().fetch("jNQXAC9IVRw")
+    assert sent == ["Bearer omk_saved", "Bearer omk_set_by_hand"]
 
 
 def test_fetch_1x_and_get_transcript_06x(monkeypatch: pytest.MonkeyPatch) -> None:

@@ -15,6 +15,7 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from importlib.metadata import PackageNotFoundError, version
+from pathlib import Path
 from typing import Any, Iterable, Iterator, Sequence, overload
 
 from .exceptions import (
@@ -43,7 +44,7 @@ from .exceptions import (
 try:
     __version__ = version("youtube-transcript-api-suprsonic")
 except PackageNotFoundError:
-    __version__ = "0.2.2"
+    __version__ = "0.2.3"
 
 DEFAULT_BASE_URL = "https://suprsonic.ai"
 DEFAULT_TIMEOUT = 120.0
@@ -256,10 +257,19 @@ def _to_fetched(video_id: str, captions: dict[str, Any]) -> FetchedTranscript:
     )
 
 
+def _saved_key() -> str:
+    """The key `uvx suprsonic login` left on this machine, or an empty string."""
+    try:
+        root = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+        return (root / "suprsonic" / "key").read_text(encoding="utf-8").strip()
+    except (OSError, ValueError, RuntimeError):  # none, one that is no text, or a user without a home
+        return ""
+
+
 class YouTubeTranscriptApi:
     """Drop-in replacement for ``youtube_transcript_api.YouTubeTranscriptApi``.
 
-    Set ``SUPRSONIC_API_KEY`` in your environment (or pass ``api_key=...``).
+    Sign in once with ``uvx suprsonic login``, set ``SUPRSONIC_API_KEY``, or pass ``api_key=...``.
     Optionally set ``YouTubeTranscriptApi.first = youtube_transcript_api.YouTubeTranscriptApi``
     to try the free library first and only call Suprsonic when YouTube blocks your server.
     """
@@ -284,10 +294,10 @@ class YouTubeTranscriptApi:
         self._timeout = timeout
 
     def _resolve_api_key(self) -> str:
-        key = self._api_key or os.environ.get("SUPRSONIC_API_KEY", "").strip()
+        key = self._api_key or os.environ.get("SUPRSONIC_API_KEY", "").strip() or _saved_key()
         if not key:
             raise SuprsonicError(
-                "Set SUPRSONIC_API_KEY (or pass api_key='omk_...'). "
+                "Run `uvx suprsonic login` on this machine, or set SUPRSONIC_API_KEY (or pass api_key='omk_...'). "
                 "Get a free key with 25 credits (no card) at "
                 "https://suprsonic.ai/get-api-key?utm_source=youtube-transcript-api&utm_medium=sdk"
             )

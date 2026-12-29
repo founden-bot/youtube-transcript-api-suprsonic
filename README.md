@@ -34,10 +34,10 @@ Captions are read through [Suprsonic's video-info API](https://suprsonic.ai/apis
 
 ```bash
 pip install youtube-transcript-api-suprsonic
-export SUPRSONIC_API_KEY=omk_...
+uvx suprsonic login   # shows one link: open it and allow the key, which is then kept on this machine
 ```
 
-A new key comes with 25 free credits (no card required): [get a key](https://suprsonic.ai/get-api-key?utm_source=youtube-transcript-api&utm_medium=readme). After that, 500 credits are $9 once (valid for 12 months), 2,500 credits are $29, the [Pro Annual Pass](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=youtube-transcript-api&utm_medium=readme) is $290 once for 24,000 credits valid for 12 months (+17% bonus), or a $25 prepaid balance bills $2 per 1,000 videos with captions. Test live with zero signup in the [Suprsonic API Playground](https://suprsonic.ai/playground?utm_source=youtube-transcript-api&utm_medium=readme) or read [Developer Briefs](https://suprsonic.ai/briefs?utm_source=youtube-transcript-api&utm_medium=readme).
+Or set a key you made by hand: `export SUPRSONIC_API_KEY=omk_...`. A new key comes with 25 free credits (no card required): [get a key](https://suprsonic.ai/get-api-key?utm_source=youtube-transcript-api&utm_medium=readme). After that, 500 credits are $9 once (valid for 12 months), 2,500 credits are $29, the [Pro Annual Pass](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=youtube-transcript-api&utm_medium=readme) is $290 once for 24,000 credits valid for 12 months (+17% bonus), or a $25 prepaid balance bills $2 per 1,000 videos with captions. Test live with zero signup in the [Suprsonic API Playground](https://suprsonic.ai/playground?utm_source=youtube-transcript-api&utm_medium=readme) or read [Developer Briefs](https://suprsonic.ai/briefs?utm_source=youtube-transcript-api&utm_medium=readme).
 
 ## Why cloud servers fail (measured)
 
