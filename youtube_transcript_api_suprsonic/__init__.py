@@ -43,7 +43,7 @@ from .exceptions import (
 try:
     __version__ = version("youtube-transcript-api-suprsonic")
 except PackageNotFoundError:
-    __version__ = "0.2.1"
+    __version__ = "0.2.2"
 
 DEFAULT_BASE_URL = "https://suprsonic.ai"
 DEFAULT_TIMEOUT = 120.0

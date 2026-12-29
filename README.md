@@ -28,7 +28,7 @@ for snippet in transcript:
 
 Both `youtube-transcript-api` **1.x** (`YouTubeTranscriptApi().fetch(...)`, `.list(...)`, `FetchedTranscript`, `FetchedTranscriptSnippet`, `.to_raw_data()`) and **0.6.x** (`YouTubeTranscriptApi.get_transcript(...)`, `.list_transcripts(...)`) are supported, along with full YouTube and TikTok video URLs. Zero dependencies, Python 3.10+.
 
-Captions are read through [Suprsonic's video-info API](https://suprsonic.ai/apis/video-info?utm_source=youtube-transcript-api&utm_medium=readme) (**1 credit per video, 0 credits when a video has no captions**, or **$2 per 1,000 videos** from a non-expiring prepaid balance). You can also try a YouTube or TikTok link in your browser without an account at [suprsonic.ai/youtube-transcript](https://suprsonic.ai/youtube-transcript?utm_source=youtube-transcript-api&utm_medium=readme) or [suprsonic.ai/tiktok-transcript](https://suprsonic.ai/tiktok-transcript?utm_source=youtube-transcript-api&utm_medium=readme).
+Captions are read through [Suprsonic's video-info API](https://suprsonic.ai/apis/video-info?utm_source=youtube-transcript-api&utm_medium=readme) (**1 credit per video, 0 credits when a video has no captions**, or **$2 per 1,000 videos** from a prepaid balance). You can also try a YouTube or TikTok link in your browser without an account at [suprsonic.ai/youtube-transcript](https://suprsonic.ai/youtube-transcript?utm_source=youtube-transcript-api&utm_medium=readme) or [suprsonic.ai/tiktok-transcript](https://suprsonic.ai/tiktok-transcript?utm_source=youtube-transcript-api&utm_medium=readme).
 
 ## Install
 
@@ -37,7 +37,7 @@ pip install youtube-transcript-api-suprsonic
 export SUPRSONIC_API_KEY=omk_...
 ```
 
-A new key comes with 25 free credits (no card required): [get a key](https://suprsonic.ai/get-api-key?utm_source=youtube-transcript-api&utm_medium=readme). After that, 500 credits are $9 once (never expire), 2,500 credits are $29, the [Pro Annual Pass](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=youtube-transcript-api&utm_medium=readme) is $290 once for 24,000 non-expiring credits (+17% bonus), or a $25 prepaid balance bills $2 per 1,000 videos with captions. Test live with zero signup in the [Suprsonic API Playground](https://suprsonic.ai/playground?utm_source=youtube-transcript-api&utm_medium=readme) or read [Developer Briefs](https://suprsonic.ai/briefs?utm_source=youtube-transcript-api&utm_medium=readme).
+A new key comes with 25 free credits (no card required): [get a key](https://suprsonic.ai/get-api-key?utm_source=youtube-transcript-api&utm_medium=readme). After that, 500 credits are $9 once (valid for 12 months), 2,500 credits are $29, the [Pro Annual Pass](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=youtube-transcript-api&utm_medium=readme) is $290 once for 24,000 credits valid for 12 months (+17% bonus), or a $25 prepaid balance bills $2 per 1,000 videos with captions. Test live with zero signup in the [Suprsonic API Playground](https://suprsonic.ai/playground?utm_source=youtube-transcript-api&utm_medium=readme) or read [Developer Briefs](https://suprsonic.ai/briefs?utm_source=youtube-transcript-api&utm_medium=readme).
 
 ## Why cloud servers fail (measured)
 
@@ -127,7 +127,7 @@ docker run --rm -e SUPRSONIC_API_KEY="omk_your_key" \
 - **GHCR:** `ghcr.io/founden-bot/youtube-transcript-api-suprsonic:latest`
 - **Web transcript tool:** [suprsonic.ai/youtube-transcript](https://suprsonic.ai/youtube-transcript?utm_source=dockerhub&utm_medium=youtube_transcript)
 - **Free API key (25 credits, no card):** [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=dockerhub&utm_medium=youtube_transcript)
-- **Pro Annual Pass ($290 for 24,000 non-expiring credits):** [suprsonic.ai/get-api-key?buy_pack=annual_pro_290](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=dockerhub&utm_medium=youtube_transcript)
+- **Pro Annual Pass ($290 for 24,000 credits valid for 12 months):** [suprsonic.ai/get-api-key?buy_pack=annual_pro_290](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=dockerhub&utm_medium=youtube_transcript)
 
 ## 1-Click Login, Official MCP OCI Containers & Self-Serve Pricing
 
